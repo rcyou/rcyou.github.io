@@ -1,45 +1,30 @@
-import path from "node:path";
-import * as sass from "sass";
+const sass = require('sass');
+const path = require('node:path');
+const moment = require('moment');
+const pluginRss = require("@11ty/eleventy-plugin-rss");
 
-export default function(eleventyConfig) {
-  eleventyConfig.addTemplateFormats("scss");
-  
-  eleventyConfig.addExtension("scss", {
-      outputFileExtension: "css",
 
-      // opt-out of Eleventy Layouts
-      useLayouts: false,
+module.exports = function(eleventyConfig) {
+  eleventyConfig.addGlobalData("rootURL", "https://ryancyoung.com");
+  eleventyConfig.setInputDirectory("src");
+  eleventyConfig.setOutputDirectory("_site");
+  eleventyConfig.addPlugin(pluginRss);
 
-      compile: async function (inputContent, inputPath) {
-        let parsed = path.parse(inputPath);
-        // Don’t compile file names that start with an underscore
-        if(parsed.name.startsWith("_")) {
-          return;
-        }
+  eleventyConfig.addPassthroughCopy("src/js/*")
+  eleventyConfig.addPassthroughCopy("src/images/**/**")
+  eleventyConfig.addPassthroughCopy("src/CNAME");
+  eleventyConfig.addPassthroughCopy("src/68ebc3eb91b34503926c0ebafdb96a3b.txt");
+  eleventyConfig.addPassthroughCopy("src/robots.txt");
+  eleventyConfig.addPassthroughCopy("src/BingSiteAuth.xml");
+  eleventyConfig.addPassthroughCopy("src/googlec6dede463ff3417e.html")
+  eleventyConfig.addPassthroughCopy("src/pretty-feed-v3.xsl")
 
-        let result = sass.compileString(inputContent, {
-          loadPaths: [
-            parsed.dir || ".",
-            this.config.dir.includes,
-          ]
-        });
+  eleventyConfig.addFilter("utcDate", function(value, arg) { 
+    return moment(value).utc().format(arg);
+  });
 
-        // Map dependencies for incremental builds
-        this.addDependencies(inputPath, result.loadedUrls);
-
-        return async (data) => {
-          return result.css;
-        };
-      },
-    });
-
-  eleventyConfig.addPassthroughCopy("src/images");
-  eleventyConfig.addPassthroughCopy("src/js");
-
-  return {
-    dir: {
-      input: "src",
-      output: "_site"
-    }
-  };
+  eleventyConfig.addLiquidFilter("dateToRfc3339", pluginRss.dateToRfc3339);
+  // New in RSS 1.2.0
+  eleventyConfig.addLiquidFilter("dateToRfc822", pluginRss.dateToRfc822);
+  eleventyConfig.addLiquidFilter("absoluteUrl", pluginRss.absoluteUrl);
 };

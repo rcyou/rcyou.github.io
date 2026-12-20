@@ -1,0 +1,21 @@
+{%- comment -%}
+  One testimonial. Pass the data record as `t`:
+  {% include "./partials/testimonial.liquid", t: record %}
+{%- endcomment -%}
+<figure class="testimonial reveal-child">
+    <blockquote>
+        “{{ t.quote | escape }}”
+    </blockquote>
+    <figcaption>
+        {%- if t.photo != blank %}
+        <img alt="{{ t.name | escape }}" src="{{ '/images/testimonials/' | append: t.photo | url }}" loading="lazy">
+        {%- endif %}
+        <cite class="attestant-details">
+            <span class="attestant-name">{{ t.name | escape }}</span>
+            <span class="attestant-role mono">{{ t.role | escape }}{% if t.company != blank %} at {{ t.company | escape }}{% endif %}</span>
+        </cite>
+    </figcaption>
+    {%- if cta %}
+    <p class="cta-btn no-padding-l no-padding-r"><a href={{ "/about/#testimonials" | url }}>See what others have said</a></p>
+    {%- endif %}
+</figure>

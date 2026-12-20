@@ -1,6 +1,10 @@
-_site/
-node_modules
-build
+# Dependencies
+/node_modules
+
+# Build output (built by Cloudflare)
+_site
+
+# Misc
 npm-debug.log
 .env
 .DS_Store

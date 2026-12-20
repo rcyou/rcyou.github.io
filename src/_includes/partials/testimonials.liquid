@@ -1,0 +1,29 @@
+{%- comment -%}
+  Testimonials from _data/testimonials.json.
+    ids      comma-separated ids to show, in that order (default: all)
+    heading  section heading (default: none)
+    cta      true to add a "See what others have said" link under the last one
+
+  {% include "./partials/testimonials.liquid", ids: "tivers", cta: true %}
+  {% include "./partials/testimonials.liquid", heading: "Nice things people have said" %}
+{%- endcomment -%}
+{%- if ids -%}
+    {%- assign picks = ids | split: "," -%}
+{%- else -%}
+    {%- assign picks = testimonials | map: "id" -%}
+{%- endif -%}
+<section id="testimonials" class="page-margin contained js-reveal">
+    {%- if heading %}
+    <div class="section-header">
+        <h2>{{ heading }}</h2>
+    </div>
+    {%- endif %}
+    {%- for pick in picks %}
+        {%- assign record = testimonials | where: "id", pick | first %}
+        {%- if record %}
+            {%- assign show_cta = false %}
+            {%- if cta and forloop.last %}{% assign show_cta = true %}{% endif %}
+            {%- include "./partials/testimonial.liquid", t: record, cta: show_cta %}
+        {%- endif %}
+    {%- endfor %}
+</section>

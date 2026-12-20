@@ -1,0 +1,24 @@
+---
+layout: layouts/tpl.liquid
+seoTitle: Strategy meets experience
+metaDescription: Ryan Young is a product &amp; community builder in Des Moines, Iowa. Ryan is currently a Product Manager at Tractor Zoom and organizer of Experiencing UX.
+pageKey: home
+primaryTitle: Ryan Young
+personalDescription: Helping teams turn ambiguous problems into products worth shipping.
+---
+<section id="lede" class="page-margin contained js-reveal">
+	<h1 >
+		{{ primaryTitle }}
+		<span>{{ personalDescription }}</span>
+	</h1>
+</section>
+
+{% include "./partials/podcasts.liquid", ids: "ux-level-up,ux-growth-podcast" %}
+
+{% include "./partials/project-list.liquid", ids: "global-nav,bore-planning,talk-strategy,dmpa-redesign" %}
+
+{% include "./partials/testimonials.liquid", ids: "tivers", cta: true %}
+
+<section id="bio" class="page-margin contained js-reveal">
+	<p class="big-text-24"><b>I'm Ryan Young (he/him):</b> Product Manager at Tractor Zoom in Des Moines, Iowa. I'm certified in <a href="https://www.scrum.org/user/1667714" target="_blank">Professional Scrum Product Ownership (PSPO II)</a> and <a href="https://www.ooux.com/people/ryanyoung" target=_blank>Object Oriented UX (OOUX)</a>. I like to build things, stay plugged into the local startup &amp; design community, and connect dots across teams and disciplines.</p>
+</section>

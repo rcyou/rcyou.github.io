@@ -1,0 +1,90 @@
+[
+  {
+    "id": "grocery-wearables",
+    "url": "/grocery-wearables/",
+    "label": "Storyboarding Wearables for Inclusivity",
+    "tooltip": "In-Store Wearables Storyboards",
+    "image": "/images/grocery/project-img-grocery.jpg",
+    "alt": "illustrations of an earbud and a smart watch",
+    "eyebrow": "Storyboards & User Journey",
+    "name": "In-Store Wearables",
+    "summary": "Illustrating how sensory-focused tech can help retailers create an inclusive shopping experience for customers of all abilities."
+  },
+  {
+    "id": "global-nav",
+    "url": "/global-nav/",
+    "label": "Designing a Truly Universal Navigation Case Study",
+    "tooltip": "Global Navigation Case Study",
+    "image": "/images/global-nav/project-img-gn.jpg",
+    "alt": "angled laptop showing a grocery retail website",
+    "eyebrow": "Navigation System Design",
+    "name": "Universal Navigation",
+    "summary": "Helping product teams eliminate friction by creating a seamless browsing experience for a regional grocery chain."
+  },
+  {
+    "id": "bore-planning",
+    "url": "/bore-planning-embedded-app/",
+    "label": "Embedded Software App Design Case Study",
+    "tooltip": "Embedded Software App Case Study",
+    "image": "/images/bore/project-img-bore.jpg",
+    "alt": "a man on an underground drilling rig",
+    "eyebrow": "Embedded Software App Design",
+    "name": "Far From Boring",
+    "summary": "Digging deep into the world of directional drilling to keep construction crews safe"
+  },
+  {
+    "id": "talk-strategy",
+    "kind": "cta",
+    "url": "mailto:hello@ryancyoung.com",
+    "label": "Email me",
+    "tooltip": "Let's Talk Strategy!",
+    "eyebrow": "Puzzled by product problems?",
+    "name": "Let's Talk Strategy!",
+    "summary": "I'm always up for chatting with early-stage founders wrestling with roadmap decisions & direction.",
+    "button": "Email Ryan"
+  },
+  {
+    "id": "opioid-prescription",
+    "url": "/opioid-prescription-app/",
+    "label": "Opioid Prescription Assistant App Case Study",
+    "tooltip": "Opioid Prescription Assistant App",
+    "image": "/images/opioid/project-img-opioid.jpg",
+    "alt": "detail screenshots of a medical app",
+    "eyebrow": "Mobile App Design",
+    "name": "Opioid Prescription Assistant",
+    "summary": "How might we help diminish the number of opioid overdoses in the United States?"
+  },
+  {
+    "id": "dmpa-redesign",
+    "url": "/dmpa-website-redesign/",
+    "label": "Des Moines Performing Arts Case Study",
+    "tooltip": "Des Moines Performing Arts Redesign",
+    "image": "/images/dmpa/project-img-dmpa.jpg",
+    "alt": "tiled images of past performances, including aladdin and a cream tribute band",
+    "eyebrow": "Website Redesign",
+    "name": "Des Moines Performing Arts",
+    "summary": "User experience improvements, plus a design system, for central Iowa’s largest arts & entertainment organization."
+  },
+  {
+    "id": "arts-festival",
+    "url": "/arts-festival-app/",
+    "label": "Arts Festival Mobile App Case Study",
+    "tooltip": "Arts Festival App Redesign",
+    "image": "/images/arts-fest/project-img-arts.jpg",
+    "alt": "a woman taking a photo of a piece of art at an outdoor festival",
+    "eyebrow": "Mobile App Design",
+    "name": "Arts Festival App",
+    "summary": "Making it easier for festival goers keep track of artists they’ve seen & the ones they want to follow."
+  },
+  {
+    "id": "select-projects",
+    "url": "/select-projects/",
+    "label": "Assorted Project Snippets",
+    "tooltip": "Select UI Examples",
+    "image": "/images/assorted/project-img-assorted.jpg",
+    "alt": "screen detail of a modal that says you deserve some down time with a coffe mug",
+    "eyebrow": "Eye Candy",
+    "name": "Select Design Projects",
+    "summary": "Looking for more design examples? Check out these screens & snippets from past projects."
+  }
+]

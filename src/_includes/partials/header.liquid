@@ -1,0 +1,27 @@
+<header class="page-margin">
+    <nav>
+        <ul id="site_menu">
+            <li>
+                <a id="projects_link" href={{ "/" }} aria-label="Return to homepage">Projects</a>
+            </li>
+            <li>
+                <a id="about_link" href={{"/about/" | url}} aria-label="Ryan Young's Bio and Resume">About</a>
+            </li>
+            <li>
+                <a href="mailto:hello@ryancyoung.com?subject=Saw%20Your%20Site—Let’s%20Talk" aria-label="Email Ryan Young">Contact</a>
+            </li>
+            <li>
+                <a id="blog_link" href={{"/posts/" | url}}>Blog</a>
+            </li>
+        </ul>
+    </nav>
+    <aside>
+        <a id="logo" href={{ "/" }} title="return to homepage" aria-label="return to homepage">
+            <svg id="personal-logo"><use xlink:href="#ry-logo"></use></svg>
+        </a>
+        <div>
+            <span id="name">Ryan Young</span>
+            <span id="headline" class="small-text-14 mono">Product & Community Builder in Des Moines, IA</span>
+        </div>
+    </aside>
+</header>

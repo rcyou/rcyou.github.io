@@ -1,0 +1,90 @@
+[
+  {
+    "id": "tivers",
+    "quote": "Ryan brings a deeply collaborative mindset to everything he does. He offers thoughtful, actionable feedback to entrepreneurs and consistently challenges me to see things from new perspectives. His real superpower lies in how he leads—with clarity, empathy, curiosity, and kindness. In a world where many leaders are focused on being right, Ryan is focused on being helpful.",
+    "name": "Jordan Tivers",
+    "role": "EQ & Leadership Coach",
+    "company": "",
+    "photo": "tivers.jpg"
+  },
+  {
+    "id": "ferris",
+    "quote": "Ryan’s an excellent design leader, mentor, teammate, and human.",
+    "name": "Kayla Ferris",
+    "role": "Product Designer",
+    "company": "Tractor Zoom",
+    "photo": "ferris.jpg"
+  },
+  {
+    "id": "fjellman",
+    "quote": "Ryan is someone you can build a team around. He will make the others around him better and never stop working on changing the products he touches for the better.",
+    "name": "Keith Fjellman",
+    "role": "Sr. UX Design Lead & Manager",
+    "company": "U.S. Bank",
+    "photo": "fjellman.jpg"
+  },
+  {
+    "id": "harrington",
+    "quote": "Ryan has a human-centered approach to his problem solving, deftly bridging the needs of customers with the needs of a high performing technical team.",
+    "name": "Jeremy Harrington",
+    "role": "AVP, Experience",
+    "company": "Principal Financial Group",
+    "photo": "jharr.jpg"
+  },
+  {
+    "id": "wazirzada",
+    "quote": "Ryan is one of the most genuine and grounded leaders I’ve worked with. He creates space for honest conversations and leads with a kind of quiet confidence that instantly builds trust.",
+    "name": "Mahnoor Wazirzada",
+    "role": "Product Designer",
+    "company": "Surest",
+    "photo": "mahnoor.jpg"
+  },
+  {
+    "id": "moran",
+    "quote": "Ryan is a rare find! I have learned so much from him about how UX should actually work - from discovery, to user research and testing, to best practices, to producing beautiful and accessible designs.",
+    "name": "Molly Moran",
+    "role": "Lead Front End Developer",
+    "company": "Wonderlic",
+    "photo": "moran.jpg"
+  },
+  {
+    "id": "downing",
+    "quote": "I’d hire Ryan again in a heartbeat, and believe he has potential to be a good team lead or manager in the future.",
+    "name": "Kathryn Downing",
+    "role": "Sr. UX Design Manager",
+    "company": "Gap",
+    "photo": "downing.jpg"
+  },
+  {
+    "id": "langin",
+    "quote": "Ryan is an incredible positive force and brings warmth and sincerity to his work environment. His passion for customer service allows him to consistently forge and cultivate relationships with internal teams and his customers. He is willing to step into many different roles to help project teams meet deadlines and completes his work with quality and integrity.",
+    "name": "Monica Langin",
+    "role": "Director of Innovation",
+    "company": "ATW Training Solutions",
+    "photo": "langin.jpg"
+  },
+  {
+    "id": "rhodes",
+    "quote": "Ryan is certified in OOUX design and has a true passion for solving complex - and FUN - problems.",
+    "name": "Cindy Rhodes",
+    "role": "Sr. UX Designer",
+    "company": "Pella Corporation",
+    "photo": "rhodes.jpg"
+  },
+  {
+    "id": "hicks",
+    "quote": "Ryan played a central role in shaping the design system unification and CPQ (Configure, Price, Quote) efforts… He consistently initiated check-ins to align on expectations, timelines, and next steps.",
+    "name": "Rebecca Hicks",
+    "role": "Director of Digital Transformation",
+    "company": "Pella Corporation",
+    "photo": "hicks.jpg"
+  },
+  {
+    "id": "powers",
+    "quote": "Ryan sees problems and fixes them, regardless of whether it falls under his job description … Before jumping to solutions he asks insightful questions and works to understand things in real detail.",
+    "name": "Dan Powers",
+    "role": "VP of Enterprise AI",
+    "company": "P3+Uplift",
+    "photo": "powers.jpg"
+  }
+]
