@@ -265,6 +265,11 @@ blockquote.callout {
 	// if blockquote is after a paragraph
 	p + & { margin-top: 2rem; }
 
+	// paragraphs space themselves with a top margin, so only headings and
+	// other elements after a callout need this
+	margin-bottom: 2rem;
+	&:last-child { margin-bottom: 0; }
+
 	cite {
 		display: block;
 		margin-top: 1rem;
