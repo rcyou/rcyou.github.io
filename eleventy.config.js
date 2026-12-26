@@ -19,6 +19,8 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/BingSiteAuth.xml");
   eleventyConfig.addPassthroughCopy("src/googlec6dede463ff3417e.html")
   eleventyConfig.addPassthroughCopy("src/pretty-feed-v3.xsl")
+  // Chrome removed XSLT; this styles /feed.xml in its place
+  eleventyConfig.addPassthroughCopy({ "node_modules/xslt-polyfill/xslt-polyfill.min.js": "js/xslt-polyfill.min.js" });
 
   eleventyConfig.addFilter("utcDate", function(value, arg) { 
     return moment(value).utc().format(arg);

@@ -4,6 +4,7 @@
     xmlns:atom="http://www.w3.org/2005/Atom"
     xmlns:dc="http://purl.org/dc/elements/1.1/"
     xml:base="{{ metadata.base }}">
+  <script src="/js/xslt-polyfill.min.js" xmlns="http://www.w3.org/1999/xhtml"></script>
   <channel>
     <title>{{ metadata.title }}</title>
     <link>{{ metadata.base }}</link>
@@ -14,8 +15,8 @@
     {% assign absolutePostUrl = post.url | absoluteUrl: metadata.base %}
     <item>
         <pubDate>{{ post.date | dateToRfc822 }}</pubDate>
-        <title>{{ post.data.primaryTitle }}</title>
-        <description>{{ post.data.metaDescription | renderTransforms: post.data.page, metadata.base }}</description>
+        <title>{{ post.data.primaryTitle | escape_once }}</title>
+        <description>{{ post.data.metaDescription | renderTransforms: post.data.page, metadata.base | escape_once }}</description>
         <link>{{ absolutePostUrl }}</link>
         <dc:creator>{{ metadata.author.name }}</dc:creator>
         <guid isPermaLink="true">{{ absolutePostUrl }}</guid>
