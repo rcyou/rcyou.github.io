@@ -65,8 +65,35 @@ p + h3 {
 	margin-top: 2rem;
 }
 
+// blog posts: more space above a heading than below it
+#blog #lede {
+	h2:not(.post-title) { margin-top: 6.4rem; } // post cards on the list page keep their own spacing
+	h3 { margin-top: 4.8rem; }
+	h2 + h3 { margin-top: 2.4rem; }
+}
+
 //need to refactor and make a column list class
 #top + ul ul {
 	font-size: 1.6rem;
 	margin: 0.8rem 0;
+}
+
+// book entries on reading list posts: title and subtitle share the h3,
+// then author and rating sit below
+h3 .book-subtitle {
+	display: block;
+	margin-top: 0.8rem;
+	font-size: 2.25rem; // one step up the type scale
+	font-weight: $f_normal;
+	font-style: italic;
+	line-height: 1.35;
+	letter-spacing: -0.2px;
+	color: $c_grey;
+}
+
+.book-meta {
+	margin-top: 0.8rem;
+	font-size: 1.6rem;
+
+	.book-author { font-weight: $f_semibold; }
 }
