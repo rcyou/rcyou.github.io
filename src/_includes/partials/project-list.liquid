@@ -1,0 +1,39 @@
+{%- comment -%}
+  Project cards from _data/projects.json.
+    ids  comma-separated ids to show, in that order (default: all)
+
+  {% include "./partials/project-list.liquid", ids: "global-nav,talk-strategy" %}
+  Entries with "kind": "cta" render as the call-to-action card (no image, with a button).
+{%- endcomment -%}
+{%- if ids -%}
+    {%- assign picks = ids | split: "," -%}
+{%- else -%}
+    {%- assign picks = projects | map: "id" -%}
+{%- endif -%}
+<section id="projects" class="page-margin contained js-reveal">
+    <div class="section-header">
+        <h2>Design in action</h2>
+    </div>
+    <ul>
+        {%- for pick in picks %}
+        {%- assign project = projects | where: "id", pick | first %}
+        {%- if project %}
+        <li class="project-card reveal-child{% if project.kind == 'cta' %} cta-card{% endif %}">
+            <a href="{{ project.url }}" aria-label="{{ project.label | escape }}" title="{{ project.tooltip | escape }}">
+                {%- if project.image %}
+                <img src="{{ project.image | url }}" loading="lazy" alt="{{ project.alt | escape }}">
+                {%- endif %}
+                <div class="project-description">
+                    <span class="small-text-16 mono eyebrow">{{ project.eyebrow | escape }}</span>
+                    <h2 class="project-name">{{ project.name | escape }}</h2>
+                    <p class="project-summary">{{ project.summary | escape }}</p>
+                    {%- if project.button %}
+                    <button class="cta-btn">{{ project.button | escape }}</button>
+                    {%- endif %}
+                </div>
+            </a>
+        </li>
+        {%- endif %}
+        {%- endfor %}
+    </ul>
+</section>

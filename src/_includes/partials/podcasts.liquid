@@ -1,0 +1,26 @@
+{%- comment -%}
+  Podcast embeds from _data/podcasts.json.
+    ids  comma-separated ids to show, in that order (default: all)
+
+  {% include "./partials/podcasts.liquid", ids: "ux-level-up,ux-growth-podcast" %}
+{%- endcomment -%}
+{%- if ids -%}
+    {%- assign picks = ids | split: "," -%}
+{%- else -%}
+    {%- assign picks = podcasts | map: "id" -%}
+{%- endif -%}
+<section id="podcasts" class="page-margin contained js-reveal">
+    <div class="section-header">
+        <h2>Podcast appearances</h2>
+    </div>
+    <ul id="podcast-list">
+        {%- for pick in picks %}
+        {%- assign podcast = podcasts | where: "id", pick | first %}
+        {%- if podcast %}
+        <li>
+            <iframe height="175" width="100%" title="{{ podcast.show | escape }}{% if podcast.season %}, S{{ podcast.season }}{% endif %}{% if podcast.episode %}, Ep. {{ podcast.episode }}{% endif %}: {{ podcast.title | escape }}" src="{{ podcast.url | escape }}" id="embed-{{ podcast.id }}" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-top-navigation-by-user-activation" allow="autoplay *; encrypted-media *; clipboard-write" style="border: 0px; border-radius: 12px; width: 100%; height: 175px; max-width: 800px;"></iframe>
+        </li>
+        {%- endif %}
+        {%- endfor %}
+    </ul>
+</section>

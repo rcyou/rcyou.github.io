@@ -1,111 +1,63 @@
-// Mozilla, Opera, Webkit 
-if ( document.addEventListener ) {
-  document.addEventListener( "DOMContentLoaded", function(){
-    document.removeEventListener( "DOMContentLoaded", arguments.callee, false);
-    domReady();
-  }, false );
+document.addEventListener('DOMContentLoaded', function () {
+  var swiper = new Swiper('.swiper', {
+    // Optional parameters
+    direction: 'horizontal', // 'horizontal' or 'vertical'
+    loop: true, // Loop through slides
+    
+    // If you want pagination (bullets)
+    pagination: {
+      el: '.swiper-pagination',
+      clickable: true,
+    },
 
-// If IE event model is used
-} else if ( document.attachEvent ) {
-  // ensure firing before onload
-  document.attachEvent("onreadystatechange", function(){
-    if ( document.readyState === "complete" ) {
-      document.detachEvent( "onreadystatechange", arguments.callee );
-      domReady();
-    }
+    // If you want navigation buttons
+    navigation: {
+      nextEl: '.swiper-button-next',
+      prevEl: '.swiper-button-prev',
+    },
+
+    // If you want a scrollbar
+    scrollbar: {
+      el: '.swiper-scrollbar',
+    },
   });
-}
+});
 
-//
-function addClass(el, className) {
-  if (el.classList)
-    el.classList.add(className)
-  else if (!hasClass(el, className)) el.className += " " + className
-}
-
-var isInViewport = function (elem) {
-    rect = elem.getBoundingClientRect();
-  
-    const windowHeight = (window.innerHeight || document.documentElement.clientHeight);
-    const windowWidth = (window.innerWidth || document.documentElement.clientWidth);
-
-    // http://stackoverflow.com/questions/325933/determine-whether-two-date-ranges-overlap
-    const vertInView = (rect.top <= windowHeight) && ((rect.top + rect.height) >= 0);
-    const horInView = (rect.left <= windowWidth) && ((rect.left + rect.width) >= 0);
-
-    return (vertInView && horInView);
-};
-
-function forEachVisibleItem(nodeList) {
-  for (i = 0; i < nodeList.length; ++i) {
-    if (isInViewport(nodeList[i]) && !nodeList[i].hasAttribute("data-visible")) {
-      nodeList[i].setAttribute("data-visible", "true");
-
-      gtag('event', 'scroll', {
-        'event_category': 'viewed',
-        'event_label': nodeList[i].id,
-        'transport_type': 'beacon'
-      });
+// Scroll reveal: fade/slide elements in once as they enter the viewport.
+// Sections with .reveal-child descendants reveal child by child (staggered);
+// any other .js-reveal element reveals as a single unit.
+document.addEventListener('DOMContentLoaded', function () {
+  var targets = Array.prototype.filter.call(
+    document.querySelectorAll('.js-reveal, .reveal-child'),
+    function (el) {
+      return el.classList.contains('reveal-child') || !el.querySelector('.reveal-child');
     }
-  }
-}
+  );
 
-// Registers a click on an outbound link in Analytics
-// Takes a valid URL string as an argument and uses as event label
-// Setting the transport method to 'beacon' sends hit
-// using 'navigator.sendBeacon' in browsers that support it
+  if (!('IntersectionObserver' in window)) return;
 
-var getOutboundLink = function(url) {
-  gtag('event', 'click', {
-    'event_category': 'outbound',
-    'event_label': url,
-    'transport_type': 'beacon'
-  });
-}
+  var START_MS = 150;   // brief beat so the first reveal doesn't fire on first paint
+  var STAGGER_MS = 130;
+  var MAX_DELAY_MS = 650;
 
-// var menu_toggle = document.getElementById('menu_toggle');
-// var navigation = menu_toggle.parentNode;
-// var site_menu = document.getElementById('site_menu');
-
-// function toggle_menu() {
-// 	menu_toggle.addEventListener('click', function () {
-// 		if (navigation.getAttribute('data-state') == 'open') {
-// 			navigation.setAttribute('data-state', 'closed');
-// 			site_menu.setAttribute('aria-hidden', 'true');
-// 		} else {
-// 			navigation.setAttribute('data-state', 'open');
-// 			site_menu.setAttribute('aria-hidden', 'false');
-// 		}
-// 	});
-// }
-
-function domReady () {
-  document.body.className += " javascript";
-  // trackOutboundLink();
-  // toggle_menu();
-
-  var page_sections = document.querySelectorAll('main > section'), i;
-
-  forEachVisibleItem(page_sections);
-
-  window.addEventListener('scroll', function (event) {
-    forEachVisibleItem(page_sections);
-  }, false);
-
-  document.querySelectorAll('#work_list > li > a').forEach(link => {
-    link.addEventListener('click', (e) => {
-      gtag('event', 'click', {
-        'event_category': 'viewed',
-        'event_label': link.id,
-        'transport_type': 'beacon'
+  var observer = new IntersectionObserver(function (entries) {
+    var batch = entries
+      .filter(function (entry) { return entry.isIntersecting; })
+      .sort(function (a, b) {
+        return a.boundingClientRect.top - b.boundingClientRect.top ||
+               a.boundingClientRect.left - b.boundingClientRect.left;
       });
+
+    batch.forEach(function (entry, index) {
+      var el = entry.target;
+      el.style.setProperty('--reveal-delay', Math.min(START_MS + index * STAGGER_MS, MAX_DELAY_MS) + 'ms');
+      el.classList.add('is-visible');
+      observer.unobserve(el);
     });
-  });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.1 });
 
-  $('[data-fancybox="gallery"]').fancybox({
-    buttons: [
-      "close",
-    ],
-    infobar: false
+  targets.forEach(function (el) {
+    el.classList.add('reveal');
+    observer.observe(el);
   });
-}
+});

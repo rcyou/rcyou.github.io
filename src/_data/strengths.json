@@ -1,0 +1,27 @@
+[
+  {
+    "name": "Learner",
+    "emoji": "🎓",
+    "description": "A desire to learn and continuously improve. The process of learning can be more exciting than the final outcome."
+  },
+  {
+    "name": "Achiever",
+    "emoji": "🐝",
+    "description": "Enjoys being busy and productive. Works hard and possesses a great deal of stamina."
+  },
+  {
+    "name": "Deliberative",
+    "emoji": "🧠",
+    "description": "Careful and vigilant. Anticipates obstacles. Takes care in making decisions or choices."
+  },
+  {
+    "name": "Consistency",
+    "emoji": "⌚",
+    "description": "Keenly aware of the need to treat people the same. Sets and follows clear rules and procedures for everyone."
+  },
+  {
+    "name": "Restorative",
+    "emoji": "🕵️‍♂️",
+    "description": "Adept at dealing with problems. Good at figuring out what is wrong and resolving it."
+  }
+]

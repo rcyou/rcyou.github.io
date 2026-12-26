@@ -1,0 +1,14 @@
+<section id="strengths" class="page-margin contained js-reveal">
+    <div class="section-header">
+        <h2>My top 5 strengths</h2>
+        <span class="small-text-16">According to the CliftonStrengths Talent Assessment</span>
+    </div>
+
+    <ul class="callout-list emoji-list">
+        {%- for strength in strengths %}
+        <li data-content="{{ strength.emoji }}">
+            <span><b>{{ strength.name | escape }}:</b> {{ strength.description | escape }}</span>
+        </li>
+        {%- endfor %}
+    </ul>
+</section>
