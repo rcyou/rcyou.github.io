@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Understand the system",
+    "emoji": "🧩",
+    "description": "I start with understanding the core pieces of a system and how they relate. Then, I learn how people actually work and follow path downstream. Screens come last. The structure underneath is what determines whether something works."
+  },
+  {
+    "name": "Direction over debate",
+    "emoji": "🕵️‍♂️",
+    "description": "Opinions are assumptions. Answers are directional. When things are uncertain, I go to the people doing the job and find out what's true. A week of discovery is often worth months of rework."
+  },
+  {
+    "name": "Prototype with a purpose",
+    "emoji": "🎯",
+    "description": "I prototype to learn – to learn what's possible, to learn what's wanted, and to learn what works. People react honestly to what feels real. The question sets the fidelity. That can be a simple sketch, a clickable prototype, or something functional hacked together in a browser."
+  }
+]
