@@ -2,13 +2,14 @@ const sass = require('sass');
 const path = require('node:path');
 const moment = require('moment');
 const pluginRss = require("@11ty/eleventy-plugin-rss");
+const rssPlugin = pluginRss.default;
 
 
 module.exports = function(eleventyConfig) {
   eleventyConfig.addGlobalData("rootURL", "https://ryancyoung.com");
   eleventyConfig.setInputDirectory("src");
   eleventyConfig.setOutputDirectory("_site");
-  eleventyConfig.addPlugin(pluginRss);
+  eleventyConfig.addPlugin(rssPlugin);
 
   eleventyConfig.addPassthroughCopy("src/js/*")
   eleventyConfig.addPassthroughCopy("src/images/**/**")
@@ -28,6 +29,6 @@ module.exports = function(eleventyConfig) {
 
   eleventyConfig.addLiquidFilter("dateToRfc3339", pluginRss.dateToRfc3339);
   // New in RSS 1.2.0
-  eleventyConfig.addLiquidFilter("dateToRfc822", pluginRss.dateToRfc822);
+  eleventyConfig.addLiquidFilter("dateToRfc822", (date) => new Date(date).toUTCString());
   eleventyConfig.addLiquidFilter("absoluteUrl", pluginRss.absoluteUrl);
 };

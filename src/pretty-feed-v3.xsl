@@ -76,7 +76,7 @@ This current version is maintained by aboutfeeds.com:
                 </a>
               </h3>
               <small class="text-gray">
-                Published: <xsl:value-of select="pubDate" />
+                Published: <xsl:value-of select="substring(pubDate, 6, 11)" />
               </small>
                <p class="text-gray-dark">
                 <xsl:value-of select="description"/>
